@@ -236,7 +236,7 @@
             <div class="lg:sticky lg:top-6">
                 <div class="light thermal-receipt rounded-sm shadow-md print:shadow-none">
                     <div class="text-center">
-                        <img src="{{ asset('images/og-share.png') }}" alt="" class="receipt-logo mx-auto">
+                        <img src="{{ asset('images/receipt-logo.svg') }}" alt="" class="receipt-logo mx-auto">
                         <h1 class="mt-1 text-base font-bold">Palace Hotel</h1>
                         <p>Mbarara, Uganda</p>
                         <p class="mt-1">Receipt #{{ $sale->id }}</p>
@@ -313,9 +313,8 @@
         }
 
         .receipt-logo {
-            width: 22mm;
-            height: 22mm;
-            object-fit: cover;
+            width: 26mm;
+            height: auto;
         }
 
         .receipt-rule {

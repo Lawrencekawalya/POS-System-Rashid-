@@ -2,795 +2,147 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Scent of Elegance | Luxury Perfumes</title>
+    <title>Palace Hotel POS</title>
+
+    <meta name="description" content="Palace Hotel POS - Efficient Sales and Inventory Management">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:title" content="Palace Hotel POS">
+    <meta property="og:description" content="Palace Hotel POS System">
+    <meta property="og:image" content="{{ asset('images/og-share.png') }}">
+    <meta property="fb:app_id" content="4402626620054118" />
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=cormorant-garamond:400,500,600,700|montserrat:300,400,500,600" rel="stylesheet" />
-    
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background: linear-gradient(145deg, #0b0c1e 0%, #1a1b2f 100%);
-            overflow-x: hidden;
-            color: white;
-        }
-
-        /* Animated background particles */
-        .bg-particles {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .particle {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: rgba(212, 175, 55, 0.2);
-            border-radius: 50%;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
-            animation: float-particle 15s infinite linear;
-        }
-
-        @keyframes float-particle {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.5;
-            }
-            90% {
-                opacity: 0.5;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Luxury gradient overlays */
-        .bg-gradient-orb {
-            position: absolute;
-            width: 80vw;
-            height: 80vw;
-            max-width: 800px;
-            max-height: 800px;
-            background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.15), transparent 70%);
-            border-radius: 50%;
-            filter: blur(60px);
-            pointer-events: none;
-        }
-
-        .orb-1 {
-            top: -20%;
-            right: -10%;
-        }
-
-        .orb-2 {
-            bottom: -20%;
-            left: -10%;
-            background: radial-gradient(circle at 70% 70%, rgba(156, 126, 88, 0.15), transparent 70%);
-        }
-
-        /* Header navigation */
-        .nav-container {
-            width: 100%;
-            max-width: 1280px;
-            margin-top: 2rem;
-            margin-bottom: 0rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        .nav-links {
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-        }
-
-        .nav-link {
-            padding: 0.5rem 1.25rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 30px;
-            transition: all 0.3s ease;
-            background: rgba(10, 10, 20, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        .nav-link:hover {
-            border-color: rgba(212, 175, 55, 0.8);
-            color: white;
-            background: rgba(212, 175, 55, 0.1);
-            transform: translateY(-2px);
-        }
-
-        /* Main container */
-        .main-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            flex-grow: 1;
-            padding: 2rem 1rem; /* Added padding for mobile breathing room */
-            z-index: 10;
-        }
-
-        .card-container {
-            display: flex;
-            flex-direction: column-reverse; /* Logo on top for mobile */
-            width: 100%;
-            max-width: 1100px;
-            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
-            border-radius: 20px;
-            overflow: hidden; /* Ensures the sharp corners of children don't poke out */
-        }
-
-        @media (min-width: 1024px) {
-            .card-container {
-                flex-direction: row; /* Side by side for desktop */
-                height: 800px; /* Fixed height for a consistent luxury look */
-            }
-            
-            .contact-card, .logo-card {
-                flex: 1; /* Equal width */
-                height: 100%;
-            }
-        }
-
-        /* LEFT CARD - Contact Information (Luxury Redesign) */
-        .contact-card {
-            flex: 1;
-            padding: 3rem;
-            background: rgba(20, 18, 28, 0.75);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 0 0 20px 20px;
-            box-shadow: 
-                0 30px 50px -30px rgba(0, 0, 0, 0.8),
-                inset 0 1px 1px rgba(255, 255, 255, 0.1);
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        @media (min-width: 1024px) {
-            .contact-card {
-                border-radius: 20px 0 0 20px;
-            }
-        }
-
-        .contact-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
-        }
-
-        .card-glow {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent);
-            border-radius: 50%;
-            filter: blur(40px);
-            pointer-events: none;
-        }
-
-        .glow-1 {
-            top: -50px;
-            right: -50px;
-        }
-
-        .glow-2 {
-            bottom: -50px;
-            left: -50px;
-        }
-
-        /* Shop name styling */
-        .shop-name {
-            margin-bottom: 2.5rem;
-            position: relative;
-        }
-
-        .shop-name h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.7rem;
-            font-weight: 700;
-            letter-spacing: 4px;
-            background: linear-gradient(135deg, #fff 0%, #d4af37 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-            line-height: 1.1;
-            text-transform: uppercase;
-        }
-
-        .shop-tagline {
-            font-size: 0.9rem;
-            letter-spacing: 3px;
-            color: rgba(212, 175, 55, 0.7);
-            text-transform: uppercase;
-            font-weight: 300;
-            position: relative;
-            padding-left: 2rem;
-            text-transform: capitalize; /* Changed from uppercase */
-            font-style: italic; /* Optional: adds a touch of class */
-        }
-
-        .shop-tagline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            width: 1.5rem;
-            height: 1px;
-            background: rgba(212, 175, 55, 0.4);
-        }
-
-        /* Section titles */
-        .section-title {
-            font-size: 0.7rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: rgba(212, 175, 55, 0.8);
-            margin-bottom: 1.25rem;
-            font-weight: 500;
-        }
-
-        /* Contact items */
-        .contact-items {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-        }
-
-        .contact-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(212, 175, 55, 0.1);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #d4af37;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .contact-item:hover .contact-icon {
-            background: rgba(212, 175, 55, 0.2);
-            border-color: #d4af37;
-            transform: scale(1.05);
-        }
-
-        .contact-details {
-            flex: 1;
-        }
-
-        .contact-label {
-            font-size: 0.7rem;
-            letter-spacing: 2px;
-            color: rgba(255, 255, 255, 0.5);
-            text-transform: uppercase;
-            margin-bottom: 0.25rem;
-        }
-
-        .contact-value {
-            font-size: 1rem;
-            color: white;
-            font-weight: 400;
-            margin-bottom: 0.15rem;
-        }
-
-        .contact-sub {
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        /* Phone numbers grid */
-        .phone-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-top: 0.5rem;
-        }
-
-        .phone-item {
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            border-radius: 12px;
-            padding: 1rem;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .phone-item:hover {
-            border-color: rgba(212, 175, 55, 0.4);
-            background: rgba(212, 175, 55, 0.05);
-            transform: translateY(-2px);
-        }
-
-        .phone-number {
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: white;
-            margin-bottom: 0.25rem;
-        }
-
-        .phone-type {
-            font-size: 0.7rem;
-            color: rgba(212, 175, 55, 0.7);
-            letter-spacing: 1px;
-        }
-
-        /* Email styling */
-        .email-group {
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            border-radius: 12px;
-            padding: 1rem;
-        }
-
-        .email-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.5rem 0;
-        }
-
-        .email-row:not(:last-child) {
-            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-        }
-
-        .email-address {
-            color: white;
-            font-size: 0.95rem;
-        }
-
-        .email-badge {
-            font-size: 0.65rem;
-            padding: 0.2rem 0.5rem;
-            background: rgba(212, 175, 55, 0.15);
-            border-radius: 20px;
-            color: #d4af37;
-            letter-spacing: 0.5px;
-        }
-
-        /* Address styling */
-        .address-block {
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            border-radius: 12px;
-            padding: 1rem;
-        }
-
-        .address-line {
-            color: white;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .address-city {
-            color: rgba(212, 175, 55, 0.7);
-            font-size: 0.85rem;
-            margin-top: 0.25rem;
-        }
-
-        /* Social media icons */
-        .social-section {
-            margin-top: 2rem;
-        }
-
-        .social-grid {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .social-icon {
-            width: 44px;
-            height: 44px;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #d4af37;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .social-icon:hover {
-            background: #d4af37;
-            color: #0b0c1e;
-            transform: translateY(-3px) scale(1.1);
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
-        }
-
-        /* Business hours */
-        .hours-container {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-        }
-
-        .hours-item {
-            text-align: center;
-        }
-
-        .hours-days {
-            color: rgba(212, 175, 55, 0.7);
-            font-weight: 500;
-            margin-bottom: 0.25rem;
-        }
-
-        .hours-time {
-            color: white;
-        }
-
-        /* RIGHT CARD - Logo Card (Luxury Redesign) */
-        .logo-card {
-            position: relative;
-            width: 100%;
-            min-height: 450px;
-            background: linear-gradient(145deg, #1a1b2f, #0f1120);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 20px 20px 0 0;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        @media (min-width: 1024px) {
-            .logo-card {
-                border-radius: 0 20px 20px 0;
-            }
-        }
-
-        /* Animated background for logo card */
-        .logo-bg-animation {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.15), transparent 70%);
-            animation: pulse-glow 4s ease-in-out infinite;
-        }
-
-        @keyframes pulse-glow {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.6; }
-        }
-
-        .floating-particles {
-            position: absolute;
-            inset: 0;
-        }
-
-        .float-particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: #d4af37;
-            border-radius: 50%;
-            filter: blur(2px);
-            opacity: 0.3;
-        }
-
-        .float-particle:nth-child(1) { top: 20%; left: 30%; animation: float 8s infinite; }
-        .float-particle:nth-child(2) { top: 60%; right: 25%; animation: float 10s infinite; }
-        .float-particle:nth-child(3) { bottom: 30%; left: 40%; animation: float 12s infinite; }
-        .float-particle:nth-child(4) { top: 40%; right: 40%; animation: float 9s infinite; }
-        .float-particle:nth-child(5) { bottom: 20%; right: 30%; animation: float 11s infinite; }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(-20px, -20px); }
-        }
-
-        /* Logo container */
-        .logo-container {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .logo-image-wrapper {
-            width: 400px;
-            height: 400px;
-            margin: 0 auto 2rem;
-            position: relative;
-        }
-
-        .logo-ring {
-            position: absolute;
-            inset: -10px;
-            border: 2px solid rgba(212, 175, 55, 0.3);
-            border-radius: 50%;
-            animation: spin 12s linear infinite;
-        }
-
-        .logo-ring::before {
-            content: '';
-            position: absolute;
-            inset: -5px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 50%;
-            border-top-color: #d4af37;
-            animation: spin 8s linear infinite reverse;
-        }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .logo-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid rgba(212, 175, 55, 0.5);
-            box-shadow: 
-                0 0 30px rgba(212, 175, 55, 0.3),
-                inset 0 0 20px rgba(212, 175, 55, 0.2);
-            transition: transform 0.5s ease;
-        }
-
-        .logo-image:hover {
-            transform: scale(1.05);
-        }
-
-        .brand-initials {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #fff 0%, #d4af37 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: 6px;
-            margin-bottom: 0.5rem;
-        }
-
-        .brand-year {
-            font-size: 0.8rem;
-            letter-spacing: 8px;
-            color: rgba(212, 175, 55, 0.5);
-            text-transform: uppercase;
-        }
-
-        /* Decorative lines */
-        .decor-line {
-            width: 60px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #d4af37, transparent);
-            margin: 1rem auto;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .logo-card {
-                min-height: 300px; /* Reduces the height for mobile so it's tighter */
-            }
-            .contact-card {
-                padding: 2rem;
-            }
-            
-            .phone-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .shop-name h1 {
-                font-size: 2.2rem;
-            }
-            
-            .logo-image-wrapper {
-                width: 150px;
-                height: 150px;
-            }
-        }
-    </style>
+    @vite('resources/css/app.css')
+    @fluxAppearance
 </head>
 
-<body>
-    <!-- Animated Background -->
-    <div class="bg-particles">
-        <div class="particle" style="left: 10%; width: 1px; height: 1px; animation-delay: 0s;"></div>
-        <div class="particle" style="left: 30%; width: 3px; height: 3px; animation-delay: 2s;"></div>
-        <div class="particle" style="left: 50%; width: 2px; height: 2px; animation-delay: 4s;"></div>
-        <div class="particle" style="left: 70%; width: 4px; height: 4px; animation-delay: 6s;"></div>
-        <div class="particle" style="left: 90%; width: 6px; height: 4px; animation-delay: 8s;"></div>
-    </div>
-    
-    <div class="bg-gradient-orb orb-1"></div>
-    <div class="bg-gradient-orb orb-2"></div>
-
-    <!-- Navigation -->
-    <div class="nav-container">
-        <nav class="nav-links">
+<body class="flex min-h-screen flex-col items-center bg-[#FDFDFC] p-6 text-[#1b1b18] lg:justify-center lg:p-8 dark:bg-[#0a0a0a]">
+    <header class="mb-6 w-full max-w-[335px] text-sm lg:max-w-4xl">
+        <nav class="flex items-center justify-end gap-4">
             @auth
-                @if (auth()->user()->role === 'admin')
-                    <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
-                @else
-                    <a href="{{ route('pos.index') }}" class="nav-link">POS</a>
-                @endif
+                <a href="{{ auth()->user()->isAdmin() ? route('dashboard') : route('pos.index') }}"
+                    class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]">
+                    {{ auth()->user()->isAdmin() ? 'Dashboard' : 'POS' }}
+                </a>
             @else
-                <a href="{{ route('login') }}" class="nav-link">Log in</a>
+                <a href="{{ route('login') }}"
+                    class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]">
+                    Log in
+                </a>
             @endauth
         </nav>
-    </div>
+    </header>
 
-    <!-- Main Content -->
-    <div class="main-wrapper">
-        <div class="card-container">
-            
-            <!-- LEFT CARD: Contact Information (Luxury Edition) -->
-            <div class="contact-card">
-                <div class="card-glow glow-1"></div>
-                <div class="card-glow glow-2"></div>
-                
-                <!-- Shop Name -->
-                <div class="shop-name">
-                    <h1>SCENT OF ELEGANCE</h1>
-                    <div class="shop-tagline">Blume to confidence</div>
+    <div class="flex w-full items-center justify-center opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0">
+        <main class="flex w-full max-w-[335px] flex-col-reverse lg:max-w-4xl lg:flex-row">
+
+            <div class="flex-1 rounded-ee-lg rounded-es-lg bg-white p-6 pb-8 text-[13px] leading-[20px] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] lg:rounded-ss-lg lg:rounded-ee-none lg:px-14 lg:py-10 dark:bg-[#161615] dark:text-[#EDEDEC] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]">
+
+                <h1 class="mb-2 text-2xl font-medium lg:text-3xl">APPLIED SYNTAX LIMITED</h1>
+
+                <p>
+                    We develop custom systems that streamline operations, enhance productivity, and bring your digital visions to life.
+                </p>
+
+                <div class="my-5 border-t border-[#e3e3e0] dark:border-[#3E3E3A]"></div>
+
+                <div class="space-y-2 text-sm">
+                    <p class="flex flex-wrap items-center gap-2">
+                        <span class="font-medium text-[#1b1b18] dark:text-[#EDEDEC]">Inquiries:</span>
+                        <a href="mailto:appliedsyntax@gmail.com?subject=Website%20Inquiry&body=I%27m%20interested%20in%20your%20services"
+                            class="text-[#f53003] hover:underline dark:text-[#FF4433]">
+                            appliedsyntax@gmail.com
+                        </a>
+                    </p>
                 </div>
 
-                <!-- Contact Details -->
-                <div class="contact-items">
-                    <!-- Phone Numbers Section -->
-                    <div>
-                        <div class="section-title">CONNECT WITH US</div>
-                        <div class="phone-grid">
-                            <div class="phone-item">
-                                <i class="fas fa-phone-alt" style="color: #d4af37; margin-bottom: 0.5rem;"></i>
-                                <div class="phone-number">+1 (555) 123-4567</div>
-                                <div class="phone-type">MAIN & ORDERS</div>
-                            </div>
-                            <div class="phone-item">
-                                <i class="fab fa-whatsapp" style="color: #d4af37; margin-bottom: 0.5rem;"></i>
-                                <div class="phone-number">+1 (555) 987-6543</div>
-                                <div class="phone-type">WHATSAPP / SUPPORT</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Email Section -->
-                    <div>
-                        <div class="section-title">EMAIL</div>
-                        <div class="email-group">
-                            <div class="email-row">
-                                <span class="email-address">hello@scentofelegance.com</span>
-                                <span class="email-badge">PRIMARY</span>
-                            </div>
-                            <div class="email-row">
-                                <span class="email-address">support@scentofelegance.com</span>
-                                <span class="email-badge">SUPPORT</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Address Section -->
-                    <div>
-                        <div class="section-title">BOUTIQUE</div>
-                        <div class="address-block">
-                            <div class="address-line"><i class="fas fa-map-marker-alt" style="color: #d4af37; margin-right: 0.5rem;"></i> 123 Luxury Lane</div>
-                            <div class="address-city">Beverly Hills, CA 90210</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Social Media Icons -->
-                <div class="social-section">
-                    <div class="section-title">FOLLOW THE JOURNEY</div>
-                    <div class="social-grid">
-                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-x"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-
-                <!-- Business Hours -->
-                <div class="hours-container">
-                    <div class="hours-item">
-                        <div class="hours-days">MON - FRI</div>
-                        <div class="hours-time">9:00 - 20:00</div>
-                    </div>
-                    <div class="hours-item">
-                        <div class="hours-days">SAT - SUN</div>
-                        <div class="hours-time">10:00 - 18:00</div>
-                    </div>
-                </div>
+                <ul class="mt-5 flex flex-wrap gap-3 text-sm leading-normal">
+                    @foreach ([
+                        ['number' => '256778864614', 'label' => 'WhatsApp Dev'],
+                        ['number' => '256771654620', 'label' => 'WhatsApp Director'],
+                    ] as $contact)
+                        <li>
+                            <a href="https://wa.me/{{ $contact['number'] }}?text=Hello%20Applied%20Syntax%20Team%2C%20I%27m%20interested%20in%20your%20services."
+                                target="_blank" rel="noopener"
+                                class="flex items-center gap-2 rounded-sm bg-[#25D366] px-6 py-2 text-sm leading-normal text-white transition-colors duration-200 hover:bg-[#128C7E]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19.077 4.928C17.191 3.041 14.683 2 12.006 2 6.798 2 2.548 6.193 2.54 11.393c-.003 1.747.456 3.458 1.328 4.985L2.25 21.75l5.4-1.594c1.477.821 3.146 1.256 4.857 1.258h.004c5.199 0 9.459-4.195 9.467-9.396.004-2.51-.972-4.874-2.861-6.762zM12.02 20.166h-.003c-1.507-.001-2.986-.406-4.277-1.171l-.307-.183-3.206.947.957-3.126-.199-.318c-.827-1.323-1.264-2.85-1.262-4.416.007-4.326 3.528-7.842 7.869-7.842 2.098 0 4.073.819 5.557 2.305 1.485 1.486 2.303 3.46 2.299 5.558-.006 4.327-3.527 7.842-7.858 7.842zm4.303-5.868c-.236-.118-1.395-.688-1.611-.767-.216-.078-.373-.118-.53.118-.157.236-.61.767-.748.924-.138.157-.276.177-.512.059-.945-.443-1.562-.79-2.2-1.334-.165-.14-.312-.292-.448-.454.236-.157.425-.346.595-.548.1-.12.183-.251.25-.392.022-.042.038-.086.046-.131.008-.045.008-.091 0-.137-.017-.09-.306-1.405-.416-1.92-.055-.255-.162-.15-.357-.153h-.482c-.179 0-.435.062-.663.31-.197.22-.61.596-.61 1.454 0 .858.625 1.687.712 1.804.087.117 1.211 1.851 2.934 2.596.41.177.73.283.979.362.411.131.785.113 1.081.069.33-.05 1.016-.415 1.159-.816.144-.401.144-.745.101-.816-.043-.07-.157-.118-.332-.194z" />
+                                </svg>
+                                <span>{{ $contact['label'] }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
 
-            <!-- RIGHT CARD: Logo Only (Luxury Edition) -->
-            <div class="logo-card">
-                <div class="logo-bg-animation"></div>
-                
-                <!-- Floating particles -->
-                <div class="floating-particles">
-                    <div class="particle" style="left: 10%; width: 1px; height: 1px; animation-delay: 0s;"></div>
-                    <div class="particle" style="left: 30%; width: 3px; height: 3px; animation-delay: 2s;"></div>
-                    <div class="particle" style="left: 50%; width: 2px; height: 2px; animation-delay: 4s;"></div>
-                    <div class="particle" style="left: 70%; width: 4px; height: 4px; animation-delay: 6s;"></div>
-                    <div class="particle" style="left: 90%; width: 6px; height: 4px; animation-delay: 8s;"></div>
-                </div>
+            <div class="relative -mb-px aspect-[25/18] w-full shrink-0 overflow-hidden rounded-t-lg bg-white lg:-ms-px lg:mb-0 lg:aspect-auto lg:w-[438px] lg:rounded-t-none lg:rounded-e-lg! dark:bg-[#1D0002]">
 
-                <!-- Logo Container -->
-                <div class="logo-container">
-                    <div class="logo-image-wrapper">
-                        <div class="logo-ring"></div>
-                        <img src="{{ asset('images/logo-1.jpeg') }}" alt="Scent of Elegance" class="logo-image">
-                    </div>
-                    
-                    <div class="decor-line"></div>
-                    <div class="brand-initials">AR</div>
-                    <div class="brand-year">EST. 2026</div>
-                    <div class="decor-line"></div>
-                    
-                    <div style="margin-top: 1.5rem; font-size: 0.8rem; color: rgba(212,175,55,0.4); letter-spacing: 2px;">
-                        LUXURY SCENTS FOR THE DISCERNING NOSE
-                    </div>
-                </div>
+                <svg viewBox="0 70 500 360" preserveAspectRatio="xMidYMid meet" class="h-full w-full" xmlns="http://www.w3.org/2000/svg"
+                    role="img" aria-label="Palace Hotel, Booma Grounds - Mbarara">
+                    <rect width="500" height="440" fill="white" class="dark:fill-[#1D0002]" />
 
-                <!-- Decorative overlay -->
-                <div class="pointer-events-none absolute inset-0 rounded-t-lg lg:rounded-t-none lg:rounded-e-lg bg-gradient-to-br from-white/5 via-transparent to-transparent"></div>
+                    <defs>
+                        <linearGradient id="crownGold" x1="250" y1="80" x2="250" y2="180" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#E5C167" />
+                            <stop offset="30%" stop-color="#F9E076" />
+                            <stop offset="60%" stop-color="#D4AF37" />
+                            <stop offset="100%" stop-color="#8A6D3B" />
+                        </linearGradient>
+                        <linearGradient id="baseGold" x1="250" y1="150" x2="250" y2="185" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F9E076" />
+                            <stop offset="100%" stop-color="#8A6D3B" />
+                        </linearGradient>
+                    </defs>
+
+                    <g transform="translate(0, 10)">
+                        <path d="M210 130 L225 100 L240 135 L260 100 L275 135 L290 100 L305 135" stroke="#B8860B"
+                            stroke-width="1" fill="none" opacity="0.3" class="dark:opacity-20" />
+
+                        <path d="M185 155 C185 155 200 175 250 175 C300 175 315 155 315 155 L345 105 L295 140 L250 85 L205 140 L155 105 Z"
+                            fill="url(#crownGold)" stroke="#A67C00" stroke-width="0.5" class="dark:stroke-[#E5C167]" />
+
+                        <path d="M185 155 C185 155 200 178 250 178 C300 178 315 155 315 155 L315 182 C315 182 300 195 250 195 C200 195 185 182 185 182 Z"
+                            fill="url(#baseGold)" stroke="#8A6D3B" stroke-width="0.5" class="dark:stroke-[#E5C167]" />
+
+                        <circle cx="155" cy="105" r="7" fill="#E5C167" stroke="#8A6D3B" class="dark:stroke-[#F9E076]" />
+                        <circle cx="205" cy="140" r="5" fill="#E5C167" stroke="#8A6D3B" class="dark:stroke-[#F9E076]" />
+                        <circle cx="250" cy="85" r="8" fill="#F9E076" stroke="#8A6D3B" class="dark:stroke-[#F9E076]" />
+                        <circle cx="295" cy="140" r="5" fill="#E5C167" stroke="#8A6D3B" class="dark:stroke-[#F9E076]" />
+                        <circle cx="345" cy="105" r="7" fill="#E5C167" stroke="#8A6D3B" class="dark:stroke-[#F9E076]" />
+                    </g>
+
+                    <text x="250" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="44"
+                        font-weight="bold" fill="#C62828" letter-spacing="1" class="dark:fill-white">PALACE HOTEL</text>
+                    <rect x="65" y="268" width="370" height="1.5" fill="#C62828" opacity="0.6" class="dark:fill-white dark:opacity-30" />
+
+                    <g font-family="Arial, sans-serif" text-anchor="middle">
+                        <text x="250" y="315" font-size="28" font-weight="bold" fill="#634806" class="dark:fill-[#E5C167]">Booma Grounds - Mbarara</text>
+                        <text x="250" y="348" font-size="19" font-weight="bold" fill="#634806" class="dark:fill-[#E5C167]">Tel: 0701408561 / 0774105855.</text>
+                        <text x="250" y="378" font-size="19" font-weight="bold" fill="#634806" class="dark:fill-[#E5C167]">Email: <tspan
+                                font-weight="normal" fill="#634806" class="dark:fill-white">davis48ru@gmail.com</tspan></text>
+                        <text x="250" y="410" font-size="15" fill="#634806" class="dark:fill-[#D4AF37]">Accommodation for Extreme Comfort</text>
+                    </g>
+
+                    <rect x="50" y="290" width="400" height="0.5" fill="#634806" opacity="0.3" class="dark:fill-[#E5C167] dark:opacity-20" />
+                </svg>
+
+                <div class="pointer-events-none absolute inset-0 rounded-t-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] lg:rounded-t-none lg:rounded-e-lg dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]"></div>
             </div>
-        </div>
+        </main>
     </div>
 
-    @if (Route::has('login'))
-        <div style="height: 3rem;"></div>
-    @endif
+    <div class="hidden h-14.5 lg:block"></div>
 </body>
 
 </html>

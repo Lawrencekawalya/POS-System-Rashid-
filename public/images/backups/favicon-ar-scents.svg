@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <line x1="30" y1="85" x2="70" y2="15" stroke="#FFFFFF" stroke-width="2" />
+
+  <text x="22" y="55" font-family="Serif, 'Times New Roman'" font-size="45" fill="#FFFFFF" font-style="italic">A</text>
+
+  <text x="48" y="85" font-family="Serif, 'Times New Roman'" font-size="45" fill="#FFFFFF" font-style="italic">R</text>
+</svg>
