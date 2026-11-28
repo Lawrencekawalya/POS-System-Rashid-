@@ -10,8 +10,7 @@ name: deploy
 #   SSH_USER         the Linux user that owns the app folder
 #   SSH_PRIVATE_KEY  private key whose public half is in that user's ~/.ssh/authorized_keys
 #   SSH_KNOWN_HOSTS  output of `ssh-keyscan -p <port> <host>`, so GitHub can verify the server
-#   APP_PATH         full path of the app on the server, e.g. /var/www/palace-pos
-#   FLUX_USERNAME / FLUX_LICENSE_KEY  already used by the tests workflow
+#   APP_PATH         full path of the app on the server, e.g. /var/www/palacehotel2
 
 on:
   workflow_run:
@@ -54,7 +53,6 @@ jobs:
 
       - name: Install dependencies
         run: |
-          composer config http-basic.composer.fluxui.dev "${{ secrets.FLUX_USERNAME }}" "${{ secrets.FLUX_LICENSE_KEY }}"
           composer install --no-interaction --prefer-dist --no-dev --no-scripts
           npm ci
 
