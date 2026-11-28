@@ -1,0 +1,120 @@
+name: deploy
+
+# Deploys main to the VPS, but only after the "tests" workflow has passed on it.
+# Before migrating it saves a database backup to storage/app/backups (newest 14 kept).
+# It can also be started by hand from the Actions tab ("Run workflow").
+#
+# Repository secrets it needs (Settings → Secrets and variables → Actions):
+#   SSH_HOST         server IP or hostname
+#   SSH_PORT         SSH port (usually 22)
+#   SSH_USER         the Linux user that owns the app folder
+#   SSH_PRIVATE_KEY  private key whose public half is in that user's ~/.ssh/authorized_keys
+#   SSH_KNOWN_HOSTS  output of `ssh-keyscan -p <port> <host>`, so GitHub can verify the server
+#   APP_PATH         full path of the app on the server, e.g. /var/www/palace-pos
+#   FLUX_USERNAME / FLUX_LICENSE_KEY  already used by the tests workflow
+
+on:
+  workflow_run:
+    workflows: [tests]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer one waits for the running one to finish.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    environment: Production
+
+    steps:
+      - name: Checkout the tested commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      # Front-end assets are built here so the server doesn't need Node.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup PHP (the Vite build reads Flux's CSS from vendor/)
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          composer config http-basic.composer.fluxui.dev "${{ secrets.FLUX_USERNAME }}" "${{ secrets.FLUX_LICENSE_KEY }}"
+          composer install --no-interaction --prefer-dist --no-dev --no-scripts
+          npm ci
+
+      - name: Build assets
+        run: npm run build
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_deploy ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host app
+            HostName ${{ secrets.SSH_HOST }}
+            Port ${{ secrets.SSH_PORT }}
+            User ${{ secrets.SSH_USER }}
+            IdentityFile ~/.ssh/id_deploy
+            StrictHostKeyChecking yes
+          EOF
+
+      # Upload the new assets next to the live ones; the site keeps working meanwhile.
+      - name: Upload built assets
+        run: rsync -az --delete public/build/ "app:${{ secrets.APP_PATH }}/.build-next/"
+
+      - name: Update the app on the server
+        env:
+          APP_PATH: ${{ secrets.APP_PATH }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          ssh app "APP_PATH='$APP_PATH' SHA='$SHA' bash -s" <<'SCRIPT'
+          set -euo pipefail
+          cd "$APP_PATH"
+
+          # Whatever happens below, don't leave the site in maintenance mode.
+          trap 'php artisan up' EXIT
+          php artisan down --retry=15
+
+          # --ff-only refuses to overwrite anything edited by hand on the server.
+          git fetch --quiet origin main
+          git merge --ff-only "$SHA"
+
+          composer install --no-interaction --prefer-dist --no-dev --optimize-autoloader
+
+          rm -rf public/build.old
+          [ -d public/build ] && mv public/build public/build.old
+          mv .build-next public/build
+          rm -rf public/build.old
+
+          # Backup taken while in maintenance mode, so no sales are missed.
+          # A failed backup stops the deploy before any migration runs.
+          php artisan db:backup --keep=14
+          php artisan migrate --force
+          php artisan optimize:clear
+          php artisan optimize
+          php artisan queue:restart
+
+          echo "Deployed $(git rev-parse --short HEAD)"
+          SCRIPT
+
+      - name: Remove the SSH key
+        if: always()
+        run: rm -f ~/.ssh/id_deploy
