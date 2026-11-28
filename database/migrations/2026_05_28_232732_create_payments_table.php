@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            
+
             // Link to Room (for folio settlements) or Sale (for direct POS payments)
             $table->foreignId('room_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('sale_id')->nullable()->constrained()->nullOnDelete();
@@ -22,7 +22,7 @@ return new class extends Migration
             $table->decimal('amount', 12, 2);
             $table->string('method'); // cash, bank, card, mobile_money
             $table->string('remarks')->nullable();
-            
+
             $table->timestamp('created_at')->useCurrent();
         });
     }

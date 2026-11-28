@@ -15,7 +15,7 @@ on:
       - workos
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   quality:
@@ -37,8 +37,9 @@ jobs:
           composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
           npm install
 
-      - name: Run Pint
-        run: composer lint
+      # Checks formatting only; run `composer lint` locally to fix what it reports.
+      - name: Check code style (Pint)
+        run: composer test:lint
 
       # - name: Commit Changes
       #   uses: stefanzweifel/git-auto-commit-action@v7
