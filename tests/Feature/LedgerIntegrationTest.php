@@ -122,7 +122,7 @@ test('cashiers can view a room folio and record a front-desk payment', function 
     $this->actingAs($cashier)
         ->get(route('pos.index', ['mode' => 'room']))
         ->assertOk()
-        ->assertSee('Room Service & Folios')
+        ->assertDontSee('Room Service & Folios') // the tab is hidden for now
         ->assertSee('Room A3');
 
     $this->actingAs($cashier)

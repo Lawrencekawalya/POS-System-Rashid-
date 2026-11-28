@@ -4,7 +4,7 @@
         $mode = request('mode', 'pos');
     @endphp
 
-    <!-- MODE SWITCH -->
+    {{-- MODE SWITCH: hidden for now while room service is off. Remove this comment wrapper to bring the tabs back.
     <div class="flex gap-2 mb-4">
         <a href="?mode=pos" class="px-4 py-2 rounded {{ $mode == 'pos' ? 'bg-black dark:bg-white text-white dark:text-zinc-900' : 'bg-gray-200 dark:bg-zinc-700' }}">
             POS
@@ -13,6 +13,7 @@
             {{ __('Room Service & Folios') }}
         </a>
     </div>
+    --}}
 
     <div class="flex flex-col lg:flex-row gap-6">
 
