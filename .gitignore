@@ -22,7 +22,4 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-AGENTS.md
-/.codex/
-/graphify-out/
 /deploy.zip
